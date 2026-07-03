@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question ✨</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #d90429;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #2ec4b6;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #20a498;
+        }
+
+        #noBtn {
+            background-color: #e63946;
+            color: white;
+            position: relative;
+        }
+
+        /* Hidden States */
+        .hidden {
+            display: none !important;
+        }
+
+        .response-card img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .response-card h2 {
+            color: #d90429;
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        /* Flower Falling Animation */
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear forwards;
+            z-index: 1;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Question Screen -->
+    <div class="container" id="questionScreen">
+        <h1>ghadi diri 39lk w nrj3o 🤯🤣👏🏻🥰🥰</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="selectYes()">Yes</button>
+            <button id="noBtn" onmouseover="moveNoButton()" onclick="selectNo()">No</button>
+        </div>
+    </div>
+
+    <!-- "No" Response Screen -->
+    <div class="container hidden" id="noScreen">
+        <div class="response-card">
+            <!-- Using a playful GIF/Image for "You can't say no" -->
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N5ZXd6Z3h4d3J3cGhtMnZ0YW1xYTN5YW94cTk1dWd4NzB0ZzJ5NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Vz58J8shFW6BvqnYTz/giphy.gif" alt="Cute angry cat">
+            <h2>You can't say no! 😤❤️</h2>
+            <br>
+            <button id="backBtn" onclick="goBack()" style="background-color: #6c757d; color: white; font-size: 1rem; padding: 8px 20px;">Try Again</button>
+        </div>
+    </div>
+
+    <!-- "Yes" Response Screen -->
+    <div class="container hidden" id="yesScreen">
+        <div class="response-card">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWd4NzB0d2N5NmN4amc4azB5OHpxNjN5cDR4d3JhcTl5amc1bWZtNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/I2nZMy0sI0ySA/giphy.gif" alt="Flowers blooming">
+            <h2>I love you! 💖✨</h2>
+        </div>
+    </div>
+
+    <script>
+        const questionScreen = document.getElementById('questionScreen');
+        const noScreen = document.getElementById('noScreen');
+        const yesScreen = document.getElementById('yesScreen');
+        const noBtn = document.getElementById('noBtn');
+
+        // Optional trick: makes the No button dodge the cursor on desktop sometimes!
+        function moveNoButton() {
+            // Generates a random shift to make it hard to click
+            const x = Math.random() * 80 - 40; 
+            const y = Math.random() * 80 - 40;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // If they manage to click "No"
+        function selectNo() {
+            noBtn.style.transform = `translate(0px, 0px)`; // Reset position
+            questionScreen.classList.add('hidden');
+            noScreen.classList.remove('hidden');
+        }
+
+        // If they click "Try Again"
+        function goBack() {
+            noScreen.classList.add('hidden');
+            questionScreen.classList.remove('hidden');
+        }
+
+        // If they click "Yes"
+        function selectYes() {
+            questionScreen.classList.add('hidden');
+            yesScreen.classList.remove('hidden');
+            startFlowerShower();
+        }
+
+        // Generates falling flowers all over the screen
+        function startFlowerShower() {
+            const flowers = ['🌸', '🌹', '💐', '🌷', '🌻', '❤️', '🥰'];
+            
+            setInterval(() => {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                
+                // Random position and timing
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = Math.random() * 2 + 3 + 's'; // between 3-5 seconds
+                flower.style.fontSize = Math.random() * 20 + 20 + 'px';
+                
+                document.body.appendChild(flower);
+                
+                // Clean up elements after they fall off screen
+                setTimeout(() => {
+                    flower.remove();
+                }, 5000);
+            }, 150); // Generates a new flower every 150ms
+        }
+    </script>
+</body>
+</html>
